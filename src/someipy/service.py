@@ -80,6 +80,16 @@ class Method:
         """
         return self.id == __value.id and self.protocol == __value.protocol
 
+    def __hash__(self) -> int:
+        """Return a hash based on method id and protocol.
+
+        Returns
+        -------
+        int
+            Hash value for the method.
+        """
+        return hash((self.id, self.protocol))
+
     def to_json(self) -> str:
         """Serialize this Method to a JSON string.
 
